@@ -9,4 +9,5 @@ RewriteRule ^preview/(.*)$ $1 [END]
 
 RewriteCond %{REQUEST_URI} !^/preview(?:/|$)
 RewriteCond %{REQUEST_URI} !^/maintenance\.html$
+RewriteCond %{REQUEST_URI} !^/images/stac(?:%20| )logo\.jpg$ [NC]
 RewriteRule ^ maintenance.html [END]
