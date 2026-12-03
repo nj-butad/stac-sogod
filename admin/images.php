@@ -1,5 +1,6 @@
 <?php
 session_start();
+require_once __DIR__ . '/../includes/cms.php';
 if (empty($_SESSION['stac_cms_logged_in'])) { header('Location: ./'); exit; }
 $_SESSION['csrf'] ??= bin2hex(random_bytes(32));
 $pageNames = stac_cms_editable_pages();
