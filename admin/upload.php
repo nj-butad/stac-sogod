@@ -14,4 +14,4 @@ if (!is_dir($directory) && !mkdir($directory, 0755, true) && !is_dir($directory)
 if (!is_file($directory . '/.htaccess')) file_put_contents($directory . '/.htaccess', "Options -ExecCGI\n<FilesMatch \"\\.(php[0-9]?|phtml|phar)$\">\nRequire all denied\n</FilesMatch>\n");
 $name = bin2hex(random_bytes(16)) . '.' . $extensions[$mime];
 if (!move_uploaded_file($file['tmp_name'], $directory . '/' . $name)) { http_response_code(500); exit(json_encode(['error' => 'The image could not be saved.'])); }
-echo json_encode(['url' => '/uploads/' . $name]);
+echo json_encode(['url' => '/preview/uploads/' . $name]);

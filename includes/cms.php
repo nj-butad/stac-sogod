@@ -94,6 +94,6 @@ document.addEventListener('DOMContentLoaded',()=>{
 </script>
 HTML;
         $html = str_replace('</body>', $script . '</body>', $html);
-    } elseif (!empty($_SESSION['stac_cms_logged_in'])) $html = str_replace('</body>', '<a href="/admin/" style="position:fixed;right:16px;bottom:16px;z-index:99999;background:#123b70;color:white;padding:12px 18px;border-radius:6px;font:14px sans-serif">Edit this page</a></body>', $html);
+    } elseif (!empty($_SESSION['stac_cms_logged_in'])) $html = str_replace('</body>', '<a href="admin/" style="position:fixed;right:16px;bottom:16px;z-index:99999;background:#123b70;color:white;padding:12px 18px;border-radius:6px;font:14px sans-serif">Edit this page</a></body>', $html);
     return $html;
 }

@@ -1,0 +1,9 @@
+RewriteEngine On
+
+# Keep the project available under /preview while serving a notice everywhere else.
+RewriteRule ^preview/?$ preview/index.php [END]
+RewriteRule ^preview/(.*)$ $1 [END]
+
+RewriteCond %{REQUEST_URI} !^/preview(?:/|$)
+RewriteCond %{REQUEST_URI} !^/maintenance\.html$
+RewriteRule ^ maintenance.html [END]
