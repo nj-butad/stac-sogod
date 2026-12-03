@@ -16,6 +16,7 @@ function stac_site_url(string $path = ''): string
 
 function stac_site_current_page(): string
 {
+    if (!empty($GLOBALS['stac_cms_preview_page'])) return basename($GLOBALS['stac_cms_preview_page']);
     $path = parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH) ?: '/';
     $basePath = stac_site_base_path();
     if ($basePath !== '' && str_starts_with($path, $basePath)) $path = substr($path, strlen($basePath));

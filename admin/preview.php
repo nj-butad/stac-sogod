@@ -6,6 +6,4 @@ if (!preg_match('/^[a-zA-Z0-9_-]+\.php$/', $page) || !is_file(__DIR__ . '/../' .
 require_once __DIR__ . '/../includes/cms.php';
 $GLOBALS['stac_cms_preview_page'] = $page;
 $GLOBALS['stac_cms_visual_preview'] = true;
-$_SERVER['REQUEST_URI'] = '/' . $page;
-$_SERVER['SCRIPT_NAME'] = '/' . $page;
 require __DIR__ . '/../' . $page;
