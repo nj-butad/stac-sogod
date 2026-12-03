@@ -53,7 +53,7 @@ function stac_cms_render_output(string $html): string
     if (!empty($GLOBALS['stac_cms_visual_preview'])) {
         $html = str_replace([$start, $end], '', $html);
         $html = str_replace('<div class="gdlr-core-page-builder-body">', '<div class="gdlr-core-page-builder-body" id="stac-cms-edit-area" contenteditable="true">', $html);
-        $html = str_replace('<head>', '<head><base href="/">', $html);
+        $html = str_replace('<head>', '<head><base href="/preview/">', $html);
         $script = <<<'HTML'
 <script>
 document.addEventListener('DOMContentLoaded',()=>{
