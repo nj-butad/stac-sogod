@@ -33,7 +33,7 @@ ob_start('stac_cms_render_output');
     require_once __DIR__ . '/research-data.php';
     require_once __DIR__ . '/sdg-gad-data.php';
     require_once __DIR__ . '/about-data.php';
-    $currentPage = basename(parse_url($_SERVER["REQUEST_URI"] ?? "", PHP_URL_PATH) ?: ($_SERVER["SCRIPT_NAME"] ?? "index.php"));
+    $currentPage = stac_site_current_page();
     $isHome = ($currentPage === "" || $currentPage === "index.php");
     $aboutCurrentKey = null;
     foreach (stac_about_nodes() as $aboutKey => $aboutNode) {

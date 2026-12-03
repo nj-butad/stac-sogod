@@ -1,5 +1,27 @@
 <?php
 // Configure these values in includes/cms-config.php on the server (that file is ignored by Git).
+function stac_site_base_path(): string
+{
+    $path = parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH) ?: '/';
+    $script = parse_url($_SERVER['SCRIPT_NAME'] ?? '', PHP_URL_PATH) ?: '';
+    if ($script !== '' && str_ends_with($path, $script)) return substr($path, 0, -strlen($script));
+    $scriptDirectory = rtrim(dirname($script), '/');
+    return $scriptDirectory !== '' && rtrim($path, '/') === $scriptDirectory ? $scriptDirectory : '';
+}
+
+function stac_site_url(string $path = ''): string
+{
+    return stac_site_base_path() . '/' . ltrim($path, '/');
+}
+
+function stac_site_current_page(): string
+{
+    $path = parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH) ?: '/';
+    $basePath = stac_site_base_path();
+    if ($basePath !== '' && str_starts_with($path, $basePath)) $path = substr($path, strlen($basePath));
+    return basename($path) ?: 'index.php';
+}
+
 function stac_cms_db(): ?PDO
 {
     static $db = false;
@@ -40,10 +62,7 @@ function stac_cms_editable_pages(): array
 function stac_cms_render_output(string $html): string
 {
     $page = $GLOBALS['stac_cms_preview_page'] ?? '';
-    if ($page === '') {
-        $page = basename(parse_url($_SERVER['REQUEST_URI'] ?? '', PHP_URL_PATH) ?: ($_SERVER['SCRIPT_NAME'] ?? 'index.php'));
-        if ($page === '') $page = 'index.php';
-    }
+    if ($page === '') $page = stac_site_current_page();
     $start = '<!-- STAC_CMS_CONTENT_START -->';
     $end = '<!-- STAC_CMS_CONTENT_END -->';
     $a = strpos($html, $start); $b = strpos($html, $end);
@@ -53,7 +72,7 @@ function stac_cms_render_output(string $html): string
     if (!empty($GLOBALS['stac_cms_visual_preview'])) {
         $html = str_replace([$start, $end], '', $html);
         $html = str_replace('<div class="gdlr-core-page-builder-body">', '<div class="gdlr-core-page-builder-body" id="stac-cms-edit-area" contenteditable="true">', $html);
-        $html = str_replace('<head>', '<head><base href="/preview/">', $html);
+        $html = str_replace('<head>', '<head><base href="' . htmlspecialchars(stac_site_url(), ENT_QUOTES, 'UTF-8') . '">', $html);
         $script = <<<'HTML'
 <script>
 document.addEventListener('DOMContentLoaded',()=>{
