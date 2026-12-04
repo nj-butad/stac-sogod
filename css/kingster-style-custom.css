@@ -425,6 +425,7 @@ ul.gdlr-core-twitter-widget-wrap li .gdlr-core-twitter-widget-date a, ul.gdlr-co
 .gdlr-core-body .gdlr-core-course-form input[type="submit"]{ background-color: #1798da; } 
 .gdlr-core-type-start-date-month .gdlr-core-date{ color: #1798da; }.gdlr-core-event-item-info.gdlr-core-type-start-date-month{ border-color: #1798da; } 
 .gdlr-core-type-start-date-month .gdlr-core-month{ color: #1798da; } 
+.gdlr-core-event-item-list .gdlr-core-event-item-title{ color: #1798da; }
 .gdlr-core-event-item-list .gdlr-core-event-item-title a, .gdlr-core-event-item-list .gdlr-core-event-item-title a:hover{ color: #1798da; } 
 .gdlr-core-event-item .gdlr-core-event-item-info-wrap{ color: #1798da; } 
 .gdlr-core-portfolio-single-nav, .gdlr-core-portfolio-single-nav a, .gdlr-core-portfolio-single-nav a:hover{ color: #828282; } 
