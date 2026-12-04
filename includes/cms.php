@@ -54,6 +54,11 @@ function stac_cms_content(string $page, string $fallback): string
         } catch (Throwable $e) {}
     }
     if ($page === 'index.php') {
+        $content = preg_replace_callback('~<a\b[^>]*>(.*?)</a>~is', static function (array $match): string {
+            $label = preg_replace('~<i\b[^>]*>.*?</i>~is', '', $match[1]) ?? $match[1];
+            $text = html_entity_decode(strip_tags($label), ENT_QUOTES | ENT_HTML5, 'UTF-8');
+            return strcasecmp(trim($text), 'View All Events') === 0 ? '' : $match[0];
+        }, $content) ?? $content;
         $content = preg_replace('~<a\b(?=[^>]*\bhref=["\']https?://(?:www\.)?(?:youtube\.com|youtu\.be)/[^"\']*["\'])[^>]*>(.*?)</a>~is', '$1', $content) ?? $content;
         $content = preg_replace('~<i\b(?=[^>]*\bclass=["\'][^"\']*\bfa-play\b)[^>]*>\s*</i>~i', '', $content) ?? $content;
     }
