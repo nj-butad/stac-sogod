@@ -1079,6 +1079,7 @@ body .gdlr-core-newsletter-item.gdlr-core-style-rectangle-full .gdlr-core-newsle
 }
 @media only screen and (max-width: 1260px){.stac-brand-lockup{gap:12px;max-width:420px;}.stac-brand-text{font-size:18px;}.stac-brand-subtext{font-size:10px;letter-spacing:.08em;}}
 @media only screen and (max-width: 767px){.stac-brand-lockup{gap:8px;max-width:230px;}.stac-brand-text{font-size:12px;letter-spacing:.04em;white-space:normal;line-height:1.1;}.stac-brand-subtext{font-size:9px;letter-spacing:.06em;}}
+@media only screen and (max-width: 767px){.kingster-mobile-header .kingster-logo-inner{width:calc(100% - 80px);max-width:none;margin-right:80px;line-height:normal;}.kingster-mobile-header .stac-brand-lockup{display:flex;width:100%;max-width:none;}.kingster-mobile-header .stac-brand-lockup img{width:56px;height:56px;max-height:none;object-fit:contain;}.kingster-mobile-header .stac-brand-copy{flex:1 1 auto;}.kingster-mobile-header .stac-brand-text{font-size:12px;letter-spacing:.025em;overflow-wrap:normal;}}
 .stac-home-news-grid{background:#fff;}
 .stac-home-news-grid__header{margin-bottom:0;}
 .stac-home-news-grid .gdlr-core-block-item-title{font-size:24px;font-style:normal;text-transform:none;letter-spacing:0;color:#1798da;}
