@@ -3,6 +3,7 @@ RewriteEngine On
 # Keep the project available under /preview while serving a notice everywhere else.
 RewriteRule ^preview$ /preview/ [R=301,L]
 RewriteRule ^preview/$ preview/index.php [END]
+RewriteRule ^preview/index\.php$ /preview/ [R=302,L]
 RewriteRule ^preview/admin$ /preview/admin/ [R=302,L]
 RewriteRule ^preview/admin/$ admin/index.php [END]
 RewriteRule ^preview/(.*)$ $1 [END]

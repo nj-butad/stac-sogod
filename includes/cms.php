@@ -3,6 +3,9 @@
 function stac_site_base_path(): string
 {
     $path = parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH) ?: '/';
+    if (!empty($GLOBALS['stac_cms_visual_preview']) && str_ends_with($path, '/admin/preview.php')) {
+        return rtrim(substr($path, 0, -strlen('/admin/preview.php')), '/');
+    }
     $script = parse_url($_SERVER['SCRIPT_NAME'] ?? '', PHP_URL_PATH) ?: '';
     if ($script !== '' && str_ends_with($path, $script)) return substr($path, 0, -strlen($script));
     $scriptDirectory = rtrim(dirname($script), '/');
@@ -52,7 +55,7 @@ function stac_cms_content(string $page, string $fallback): string
 
 function stac_cms_editable_pages(): array
 {
-    $excluded = ['404.php', 'index2.php', 'coming-soon.php', 'maintenance.php', 'contact-2.php', 'contact-3.php', 'singleportfolio.php', 'standard-post-type.php', 'price-table.php', 'art-science.php', 'athletics.php', 'campus-tour.php', 'engineering.php', 'finance-faculty.php', 'hospitality-management.php', 'introduction-to-financial-accounting.php', 'john-hagensy-phd.php', 'medicine.php', 'physics.php', 'organizational-structure-admin.php'];
+    $excluded = ['404.php', 'index2.php', 'coming-soon.php', 'maintenance.php', 'project-home.php', 'contact-2.php', 'contact-3.php', 'singleportfolio.php', 'standard-post-type.php', 'price-table.php', 'art-science.php', 'athletics.php', 'campus-tour.php', 'engineering.php', 'finance-faculty.php', 'hospitality-management.php', 'introduction-to-financial-accounting.php', 'john-hagensy-phd.php', 'medicine.php', 'physics.php', 'organizational-structure-admin.php'];
     $files = glob(dirname(__DIR__) . '/*.php') ?: [];
     return array_values(array_map('basename', array_filter($files, static function (string $file) use ($excluded): bool {
         $name = basename($file);
