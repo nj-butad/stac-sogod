@@ -44,13 +44,20 @@ function stac_cms_db(): ?PDO
 function stac_cms_content(string $page, string $fallback): string
 {
     $db = stac_cms_db();
-    if (!$db) return $fallback;
-    try {
-        $q = $db->prepare('SELECT content FROM cms_pages WHERE page = ?');
-        $q->execute([$page]);
-        $content = $q->fetchColumn();
-        return $content === false || $content === '' ? $fallback : $content;
-    } catch (Throwable $e) { return $fallback; }
+    $content = $fallback;
+    if ($db) {
+        try {
+            $q = $db->prepare('SELECT content FROM cms_pages WHERE page = ?');
+            $q->execute([$page]);
+            $saved = $q->fetchColumn();
+            if ($saved !== false && $saved !== '') $content = $saved;
+        } catch (Throwable $e) {}
+    }
+    if ($page === 'index.php') {
+        $content = preg_replace('~<a\b(?=[^>]*\bhref=["\']https?://(?:www\.)?(?:youtube\.com|youtu\.be)/[^"\']*["\'])[^>]*>(.*?)</a>~is', '$1', $content) ?? $content;
+        $content = preg_replace('~<i\b(?=[^>]*\bclass=["\'][^"\']*\bfa-play\b)[^>]*>\s*</i>~i', '', $content) ?? $content;
+    }
+    return $content;
 }
 
 function stac_cms_editable_pages(): array

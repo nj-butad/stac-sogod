@@ -376,7 +376,7 @@ Begin your journey with Saint Thomas Aquinas College – Sogod today.</p>
                                 <div class="gdlr-core-pbf-element">
                                     <div class="gdlr-core-image-item gdlr-core-item-pdlr gdlr-core-item-pdb  gdlr-core-center-align" id="div_1dd7_75">
                                         <div class="gdlr-core-image-item-wrap gdlr-core-media-image  gdlr-core-image-item-style-rectangle" id="div_1dd7_76">
-                                            <a class="gdlr-core-lightgallery gdlr-core-js " href="https://www.youtube.com/watch?v=C5pKtnmHTxg"><img src="upload/icon-play.png" alt="" width="82" height="82" title="icon-play" /></a>
+                                            <img src="upload/icon-play.png" alt="" width="82" height="82" title="icon-play" />
                                         </div>
                                     </div>
                                 </div>
@@ -406,28 +406,16 @@ Begin your journey with Saint Thomas Aquinas College – Sogod today.</p>
                                         
                                         <div class="gdlr-core-tab-item-content-image-wrap clearfix">
                                             <div class="gdlr-core-tab-item-image  gdlr-core-active" data-tab-id="1">
-                                                <a class="gdlr-core-lightgallery gdlr-core-js " href="https://www.youtube.com/watch?v=C5pKtnmHTxg">
-                                                    <span class="gdlr-core-tab-item-image-background" id="span_1dd7_1"  ></span>
-                                                    <i class="fa fa-play" ></i>
-                                                </a>
+                                                <span class="gdlr-core-tab-item-image-background" id="span_1dd7_1"></span>
                                             </div>
                                             <div class="gdlr-core-tab-item-image " data-tab-id="2">
-                                                <a class="gdlr-core-lightgallery gdlr-core-js " href="https://www.youtube.com/watch?v=C5pKtnmHTxg">
-                                                    <span class="gdlr-core-tab-item-image-background" id="span_1dd7_2"  ></span>
-                                                    <i class="fa fa-play" ></i>
-                                                </a>
+                                                <span class="gdlr-core-tab-item-image-background" id="span_1dd7_2"></span>
                                             </div>
                                             <div class="gdlr-core-tab-item-image " data-tab-id="3">
-                                                <a class="gdlr-core-lightgallery gdlr-core-js " href="https://www.youtube.com/watch?v=C5pKtnmHTxg">
-                                                    <span class="gdlr-core-tab-item-image-background" id="span_1dd7_3"  ></span>
-                                                    <i class="fa fa-play" ></i>
-                                                </a>
+                                                <span class="gdlr-core-tab-item-image-background" id="span_1dd7_3"></span>
                                             </div>
                                             <div class="gdlr-core-tab-item-image " data-tab-id="4">
-                                                <a class="gdlr-core-lightgallery gdlr-core-js " href="https://www.youtube.com/watch?v=C5pKtnmHTxg">
-                                                    <span class="gdlr-core-tab-item-image-background" id="span_1dd7_4"  ></span>
-                                                    <i class="fa fa-play" ></i>
-                                                </a>
+                                                <span class="gdlr-core-tab-item-image-background" id="span_1dd7_4"></span>
                                             </div>
                                         </div>
 
